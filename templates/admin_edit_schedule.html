@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование расписания</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+            font-family: 'Arial', sans-serif;
+            color: #343a40;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            margin: auto;
+            margin-top: 50px;
+        }
+        h1 {
+            color: #4e54c8;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .btn-primary {
+            background-color: #4e54c8;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #8f94fb;
+        }
+        .action-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .action-links a {
+            text-decoration: none;
+            color: #4e54c8;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+        .action-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Редактирование расписания</h1>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="weekday" class="form-label">День недели</label>
+                <input type="text" name="weekday" id="weekday" value="{{ schedule.weekday }}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="class_time" class="form-label">Время пары</label>
+                <input type="text" name="class_time" id="class_time" value="{{ schedule.class_time }}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="subject_name" class="form-label">Предмет</label>
+                <input type="text" name="subject_name" id="subject_name" value="{{ schedule.subject_name }}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="teacher_name" class="form-label">Преподаватель</label>
+                <input type="text" name="teacher_name" id="teacher_name" value="{{ schedule.teacher_name }}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="classroom_name" class="form-label">Аудитория</label>
+                <input type="text" name="classroom_name" id="classroom_name" value="{{ schedule.classroom_name }}" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Обновить расписание</button>
+        </form>
+        <div class="action-links">
+            <a href="{{ url_for('admin_schedule') }}"><i class="fas fa-arrow-left"></i> Вернуться к расписанию</a>
+            <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

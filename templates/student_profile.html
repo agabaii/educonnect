@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой кабинет</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f2f5f7;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .container:hover {
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #f39c12;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.1);
+        }
+
+        .profile-info {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .profile-info h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            margin: 10px 0;
+        }
+
+        .profile-btn {
+            display: inline-block;
+            background-color: #ff6f61;
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-btn:hover {
+            background-color: #f39c12;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Кнопки навигации */
+        .nav-buttons {
+            margin-top: 20px;
+        }
+
+        .nav-buttons a {
+            display: inline-block;
+            background-color: #6c757d;
+            color: white;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-buttons a:hover {
+            background-color: #5a6268;
+            transform: translateY(-5px);
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 1rem;
+            color: #7f8c8d;
+        }
+
+        .footer a {
+            color: #ff6f61;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #f39c12;
+        }
+
+        /* Эффект плавающих иконок */
+        .emoji-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: floatingEmojis 6s infinite ease-in-out;
+        }
+
+        .emoji-background span {
+            font-size: 3rem;
+            opacity: 0.5;
+            animation: floatEmojis 5s ease-in-out infinite;
+            transition: all 0.3s ease-in-out;
+        }
+
+        @keyframes floatingEmojis {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+            100% { transform: translateY(0); }
+        }
+
+        @keyframes floatEmojis {
+            0% { transform: translateY(0); opacity: 0.6; }
+            50% { transform: translateY(-20px); opacity: 1; }
+            100% { transform: translateY(0); opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="emoji-background">
+        <span>📚</span>
+        <span>🎓</span>
+        <span>📖</span>
+    </div>
+
+    <div class="container">
+        <div class="profile-card">
+            <div class="profile-avatar">
+                {{ current_user.username[0] }}
+            </div>
+            <div class="profile-info">
+                <h2>{{ current_user.username }}</h2>
+                <p><strong>Группа:</strong> {{ current_user.group_number if current_user.group_number else "Не указана" }}</p>
+                <p><strong>Email:</strong> {{ current_user.email }}</p>
+                <p><strong>Телефон:</strong> {{ current_user.phone }}</p>
+                <a href="{{ url_for('student_dashboard') }}" class="profile-btn">Обновить информацию</a>
+            </div>
+
+            <!-- Кнопки навигации -->
+            <div class="nav-buttons">
+                <a href="{{ url_for('student_dashboard') }}">Назад</a>
+                <a href="{{ url_for('logout') }}">Выход</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2024 EduConnect. Все права защищены. <a href="#">Политика конфиденциальности</a></p>
+    </div>
+
+</body>
+</html>

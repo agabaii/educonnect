@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подтверждение записи на курс</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            display: flex;
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .sidebar h3 {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .sidebar nav ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        .sidebar nav ul li {
+            margin: 10px 0;
+        }
+
+        .sidebar nav ul li a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            margin-top: 40px;
+        }
+
+        .confirmation-message {
+            text-align: center;
+            padding: 20px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .confirmation-message h3 {
+            font-size: 1.8em;
+        }
+
+        .confirmation-message p {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin-top: auto;
+        }
+
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <h3>Доступные курсы</h3>
+            <nav>
+                <ul>
+                    <li><a href="/student-dashboard">Назад</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="content">
+            <h2>Подтверждение записи</h2>
+
+            <div class="confirmation-message">
+                <h3>Поздравляем, {{ current_user.username }}!</h3>
+                <p>Вы успешно записаны на курс: <strong>{{ course.title }}</strong></p>
+                <p>Описание курса: {{ course.description }}</p>
+                <a href="{{ course.link }}" target="_blank" class="course-link">Перейти к курсу</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2024 Платформа для студентов и преподавателей. Все права защищены. <a href="#">Политика конфиденциальности</a></p>
+    </div>
+</body>
+
+</html>

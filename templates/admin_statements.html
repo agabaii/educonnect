@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обработка заявлений</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+            color: #343a40;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 90%;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            margin: 20px auto;
+        }
+        h3 {
+            text-align: center;
+            color: #4e54c8;
+            margin-bottom: 20px;
+        }
+        .btn-success {
+            background-color: #4caf50;
+            border: none;
+        }
+        .btn-danger {
+            background-color: #f44336;
+            border: none;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .table thead {
+            background-color: #4e54c8;
+            color: white;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back-link a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3><i class="fas fa-file-alt"></i> Обработка заявлений</h3>
+        <table class="table table-hover table-bordered text-center align-middle">
+            <thead>
+                <tr>
+                    <th>Пользователь</th>
+                    <th>Тип</th>
+                    <th>Описание</th>
+                    <th>Статус</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for statement in statements %}
+                <tr>
+                    <td>{{ statement.user_id }}</td>
+                    <td>{{ statement.type }}</td>
+                    <td>{{ statement.description }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if statement.status == 'Ожидание' %}
+                                bg-warning text-dark
+                            {% elif statement.status == 'Одобрено' %}
+                                bg-success
+                            {% else %}
+                                bg-danger
+                            {% endif %}">
+                            {{ statement.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin_statements') }}" style="display:inline;">
+                            <input type="hidden" name="statement_id" value="{{ statement.id }}">
+                            <button name="action" value="approve" class="btn btn-sm btn-success"><i class="fas fa-check"></i> Одобрить</button>
+                            <button name="action" value="reject" class="btn btn-sm btn-danger"><i class="fas fa-times"></i> Отклонить</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="back-link">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Вернуться к панели администратора</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

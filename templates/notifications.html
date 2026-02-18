@@ -1,0 +1,6 @@
+<h1>Ваши уведомления</h1>
+<ul>
+    {% for notification in notifications %}
+    <li>{{ notification.message }} ({{ notification.created_at }})</li>
+    {% endfor %}
+</ul>
